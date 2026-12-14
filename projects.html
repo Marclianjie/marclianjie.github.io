@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projects · Lianjie (Marc) Shi</title>
-<meta name="description" content="Lianjie (Marc) Shi — statistics and psychology graduate (UBC). Bayesian and latent-variable models for noisy human data, time series, and machine learning.">
+<meta name="description" content="Lianjie (Marc) Shi — projects in psychometrics, latent-variable models, AI evaluation, Bayesian computation, and applied machine learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -26,7 +26,33 @@
     </aside>
   <main>
     <h1 class="page">Projects</h1>
-    <div class="prose"><p>Three projects in depth, then shorter summaries. Each figure is drawn from the project's own numbers.</p></div>
+    <div class="prose"><p>Selected work on psychometrics, AI evaluation, and applied statistical modeling. Figures are drawn from each project's own numbers.</p></div>
+    <article class="card" style="margin-bottom:2rem" aria-labelledby="current-question">
+      <div class="meta" style="margin-top:0"><span>Research direction</span><span>In development</span></div>
+      <h3 id="current-question">AI contamination in survey research</h3>
+      <p>How much LLM-generated content can enter a human survey before reliability, factor structure, and substantive conclusions change? This direction uses measurement invariance, person-fit statistics, and sensitivity analysis to study that question.</p>
+      <p>A related question is when LLM-simulated users produce benchmark scores and model rankings that generalize to real people.</p>
+    </article>
+<section id="projects" aria-labelledby="projects-h">
+    <div class="sec-head"><h2 id="projects-h">Selected projects</h2></div>
+
+    <article class="plate" aria-labelledby="p-identification">
+      <div class="plate-head">
+        <h3 id="p-identification">Model identification and measurement invariance</h3>
+        <div class="meta"><span>UBC &amp; York University</span><span>2023 – 2026</span></div>
+      </div>
+      <div class="plate-text">
+        <p>Psychological scales and AI benchmarks can produce precise-looking numbers without supporting the intended interpretation. Across projects at UBC and York University, I studied when model parameters are identified and whether measurements are comparable across groups.</p>
+        <ul>
+          <li>Contributed computationally to a third-author methods paper by implementing Wald rank tests for local identification of CFA models.</li>
+          <li>Used simulations to show how differential baseline-model misfit inflates false-rejection rates in tests of equal loadings across groups.</li>
+          <li>Built an R Shiny app for exploring measurement-invariance sensitivity under user-specified residual covariances and cross-loadings.</li>
+        </ul>
+        <div class="tags"><span class="tag">CFA / SEM</span><span class="tag">Measurement invariance</span><span class="tag">R Shiny</span></div>
+        <div class="plate-links"><a href="research.html#identification">Identification research</a><a href="research.html#invariance">Invariance simulations</a></div>
+      </div>
+    </article>
+
     <figure class="fig" aria-labelledby="fig0-cap">
       <div class="legend" aria-hidden="true">
         <span><i class="sw a"></i>latent state</span>
@@ -36,9 +62,6 @@
       <svg id="fig0" viewBox="0 0 560 230" role="img" aria-label="Simulated latent emotion trajectory over seven days with five prompts per day, with ordinal ratings shown as dots."></svg>
       <figcaption id="fig0-cap"><b>Fig. 0</b>A simulated week of experience sampling: five prompts a day, each answered on a 7-point scale. The ratings are coarse, noisy readings of a smoother latent state, which is the structure the models in Fig. 1 estimate.</figcaption>
     </figure>
-<section id="projects" aria-labelledby="projects-h">
-    <div class="sec-head"><h2 id="projects-h">Selected projects</h2></div>
-
     <!-- Fig 1 -->
     <article class="plate" aria-labelledby="p1">
       <div class="plate-head">
@@ -73,38 +96,6 @@
           <div class="legend" aria-hidden="true"><span><i class="sw a"></i>HMC (NUTS)</span><span><i class="sw b"></i>Mean-field VI</span></div>
           <svg id="fig1" viewBox="0 0 560 250" role="img" aria-label="Dot plot of ELPD for three models under HMC and VI."></svg>
           <figcaption id="fig1-cap"><b>Fig. 1</b>Out-of-sample fit by model and inference method: PSIS-LOO expected log predictive density, where higher is better. Whiskers show ±1 SE, which are small at this scale.</figcaption>
-        </figure>
-      </div>
-    </article>
-
-    <!-- Fig 2 -->
-    <article class="plate" aria-labelledby="p2">
-      <div class="plate-head">
-        <h3 id="p2">What actually helps a small CNN generalize?</h3>
-        <div class="meta"><span>Deep Learning &amp; AI, Peking University</span><span>Oct 2026</span><span>solo</span></div>
-      </div>
-      <div class="plate-body">
-        <div class="plate-text">
-          <p>For a convolutional network trained from scratch on Dogs vs. Cats, how much do batch normalization and data augmentation each contribute, and do their benefits stack?</p>
-          <div>
-            <h4>Setup</h4>
-            <ul>
-              <li>A 2 × 2 ablation: BatchNorm on or off, crossed with augmentation (padded random crop and horizontal flip) on or off.</li>
-              <li>The same 319,874-parameter CNN in every arm (three convolutional blocks, Kaiming initialization), with the same seed, batch order and optimizer (Adam, learning rate 10⁻³) for 30 epochs.</li>
-              <li>15,000 training and 10,000 validation images. Parameter counts checked by hand against the model summary.</li>
-            </ul>
-          </div>
-          <div class="finding">
-            <p>Augmentation is the largest effect: <span class="num">+7.3</span> points of final validation accuracy (80.3% to 87.6%), and it removed the late-epoch decline the baseline showed. BatchNorm adds <span class="num">+2.2</span>, mostly by steadying late training.</p>
-            <p>The two did not stack: with both on, accuracy peaked at 86.4% and ended at 82.5%. With one seed per arm, that interaction needs repeated runs before it means anything.</p>
-          </div>
-          <div class="tags"><span class="tag">PyTorch</span><span class="tag">CNN</span><span class="tag">Ablation study</span><span class="tag">Data augmentation</span></div>
-          <div class="plate-links"><a href="reports/cnn-ablation.pdf" target="_blank" rel="noopener">Report (PDF)</a><a href="https://github.com/Marclianjie/data-science-portfolio/tree/main/cnn-ablation-dogs-vs-cats" target="_blank" rel="noopener">Notebook on GitHub</a></div>
-        </div>
-        <figure class="fig" aria-labelledby="fig2-cap">
-          <div class="legend" aria-hidden="true"><span><i class="sw ln m"></i>baseline</span><span><i class="sw ln md"></i>+ BatchNorm</span><span><i class="sw ln"></i>+ augmentation</span><span><i class="sw ln b"></i>+ both</span></div>
-          <svg id="fig2" viewBox="0 0 560 260" role="img" aria-label="Validation accuracy by epoch for four CNN configurations over 30 epochs."></svg>
-          <figcaption id="fig2-cap"><b>Fig. 2</b>Validation accuracy after every epoch for the four arms of the ablation. Augmentation keeps improving to the last epoch; the other three plateau or fall back.</figcaption>
         </figure>
       </div>
     </article>
@@ -144,6 +135,13 @@
 
     <h3 style="font-size:1.35rem;margin:0.5rem 0 1.1rem">More projects</h3>
     <div class="cards">
+      <article class="card">
+        <div class="meta" style="margin-top:0"><span>Deep Learning &amp; AI, Peking University</span><span>Oct 2026</span><span>solo</span></div>
+        <h3>What actually helps a small CNN generalize?</h3>
+        <p>A 2 × 2 ablation of batch normalization and data augmentation in a 319,874-parameter CNN trained from scratch on Dogs vs. Cats, with matched training conditions across arms.</p>
+        <p class="stat">Augmentation gave +7.3 points of final validation accuracy; BatchNorm added +2.2. Their combination did not stack in this single-seed experiment.</p>
+        <p class="role">Individual work. <a href="reports/cnn-ablation.pdf" target="_blank" rel="noopener">Report (PDF)</a> · <a href="https://github.com/Marclianjie/data-science-portfolio/tree/main/cnn-ablation-dogs-vs-cats" target="_blank" rel="noopener">Notebook on GitHub</a></p>
+      </article>
       <article class="card">
         <div class="meta" style="margin-top:0"><span>Deep Learning &amp; AI, Peking University</span><span>Sep – Oct 2026</span></div>
         <h3>Deep learning from first principles</h3>
@@ -190,7 +188,7 @@
   </section>
   </main>
 </div>
-<footer class="site-footer"><div class="in"><span>© 2026 Lianjie (Marc) Shi · Last updated November 2026</span><span><a href="https://github.com/Marclianjie" target="_blank" rel="noopener">GitHub</a> · <a href="Shi_Lianjie_CV.pdf" target="_blank" rel="noopener">CV</a></span></div></footer>
+<footer class="site-footer"><div class="in"><span>© 2026 Lianjie (Marc) Shi · Last updated December 2026</span><span><a href="https://github.com/Marclianjie" target="_blank" rel="noopener">GitHub</a> · <a href="Shi_Lianjie_CV.pdf" target="_blank" rel="noopener">CV</a></span></div></footer>
 <script src="assets/figs.js"></script>
 </body>
 </html>
